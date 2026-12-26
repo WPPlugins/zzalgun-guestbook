@@ -1,0 +1,752 @@
+/*
+ * ZZALGUN Guestbook
+ * Designed & Developed by ZZALGUN
+ * Copyright (C) 2026 ZZALGUN
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ * Website: https://www.zzalgun.com/
+ * Plugin: https://www.zzalgun.com/projects/guestbook/
+ *
+ * ZZALGUN Guestbook - admin screen (loaded only on the Guestbook admin page).
+ * Scoped to .zzalgun-gbook-admin. Primary buttons use WordPress button-primary,
+ * which follows the user's admin color scheme.
+ */
+
+.zzalgun-gbook-admin {
+	--zzalgun-gbook-admin-radius: 8px;
+	--zzalgun-gbook-admin-border: #dcdcde;
+	--zzalgun-gbook-admin-border-strong: #c3c4c7;
+	--zzalgun-gbook-admin-surface: #ffffff;
+	--zzalgun-gbook-admin-soft: #f6f7f7;
+	--zzalgun-gbook-admin-card-border: #e2e4e7;
+	--zzalgun-gbook-admin-row: #ffffff;
+	--zzalgun-gbook-admin-row-alt: #fafafa;
+	--zzalgun-gbook-admin-row-hover: #f3f6fa;
+	--zzalgun-gbook-admin-row-selected: #eaf2fb;
+	--zzalgun-gbook-admin-check-width: 2.5em;
+	--zzalgun-gbook-admin-text: #1d2327;
+	--zzalgun-gbook-admin-body: #2c3338;
+	--zzalgun-gbook-admin-muted: #50575e;
+	--zzalgun-gbook-admin-danger: #b32d2e;
+	--zzalgun-gbook-admin-danger-dark: #8a2424;
+	--zzalgun-gbook-admin-success: #007017;
+	--zzalgun-gbook-admin-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03);
+
+	max-width: 1200px;
+}
+
+/* Header */
+
+.zzalgun-gbook-admin-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+}
+
+.zzalgun-gbook-admin-header h1 {
+	margin-right: 0;
+}
+
+.zzalgun-gbook-admin-version {
+	display: inline-block;
+	padding: 2px 10px;
+	font-size: 12px;
+	line-height: 1.6;
+	color: var(--zzalgun-gbook-admin-muted);
+	background: #f0f0f1;
+	border-radius: 999px;
+}
+
+.zzalgun-gbook-admin-description {
+	max-width: 60em;
+	margin: 4px 0 16px;
+	color: var(--zzalgun-gbook-admin-muted);
+}
+
+.zzalgun-gbook-admin .nav-tab-wrapper {
+	margin-bottom: 16px;
+}
+
+/* Cards */
+
+.zzalgun-gbook-admin-card {
+	margin: 0 0 16px;
+	padding: 16px 20px;
+	background: var(--zzalgun-gbook-admin-surface);
+	border: 1px solid var(--zzalgun-gbook-admin-card-border);
+	border-radius: var(--zzalgun-gbook-admin-radius);
+	box-shadow: var(--zzalgun-gbook-admin-shadow);
+}
+
+.zzalgun-gbook-admin-card > h2 {
+	margin: 0 0 12px;
+	font-size: 1.15em;
+}
+
+.zzalgun-gbook-admin .subsubsub {
+	float: none;
+	margin: 0 0 12px;
+}
+
+/* Toolbar: bulk actions left, entries per page right */
+
+.zzalgun-gbook-admin-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 0 0 12px;
+}
+
+.zzalgun-gbook-admin-bulk,
+.zzalgun-gbook-admin-per-page {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.zzalgun-gbook-admin-per-page {
+	margin-left: auto;
+}
+
+.zzalgun-gbook-admin-selected {
+	color: var(--zzalgun-gbook-admin-muted);
+}
+
+.zzalgun-gbook-admin-bulk-message {
+	font-weight: 600;
+	color: var(--zzalgun-gbook-admin-danger);
+}
+
+.zzalgun-gbook-admin-mobile-select {
+	display: none;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 8px;
+}
+
+/* Entries table */
+
+.zzalgun-gbook-admin-table {
+	border: 0;
+	box-shadow: none;
+	table-layout: fixed;
+}
+
+.zzalgun-gbook-admin-table th,
+.zzalgun-gbook-admin-table td {
+	padding: 12px 10px;
+	vertical-align: top;
+}
+
+/* Light header and rows: white / #fafafa stripes (overrides .striped only inside this table) */
+
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table thead th,
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table thead td {
+	font-weight: 600;
+	color: #3c434a;
+	background: var(--zzalgun-gbook-admin-row);
+	border-bottom: 1px solid var(--zzalgun-gbook-admin-card-border);
+}
+
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table.striped > tbody > :nth-child(odd) {
+	background-color: var(--zzalgun-gbook-admin-row);
+}
+
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table.striped > tbody > :nth-child(even) {
+	background-color: var(--zzalgun-gbook-admin-row-alt);
+}
+
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table tbody tr:hover > th,
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table tbody tr:hover > td {
+	background-color: var(--zzalgun-gbook-admin-row-hover);
+}
+
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table tbody tr:has(.zzalgun-gbook-admin-check:checked) > th,
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table tbody tr:has(.zzalgun-gbook-admin-check:checked) > td {
+	background-color: var(--zzalgun-gbook-admin-row-selected);
+}
+
+/*
+ * Checkbox column: the header cell (thead td) and the row cells (tbody th) get the same
+ * width, padding and centering. Core .widefat rules give them different paddings, so
+ * these selectors are scoped and specific enough to override them only here.
+ */
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table thead td.check-column,
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table tbody th.check-column {
+	width: var(--zzalgun-gbook-admin-check-width);
+	padding: 0 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table .check-column input[type="checkbox"] {
+	margin: 0;
+	vertical-align: middle;
+}
+
+.zzalgun-gbook-admin .zzalgun-gbook-admin-table .column-id {
+	width: 4.5em;
+	color: var(--zzalgun-gbook-admin-muted);
+	vertical-align: middle;
+}
+
+.zzalgun-gbook-admin-table .column-date {
+	width: 9.5em;
+}
+
+.zzalgun-gbook-admin-table .column-status {
+	width: 6.5em;
+}
+
+.zzalgun-gbook-admin-table .column-actions {
+	width: 10.5em;
+}
+
+.zzalgun-gbook-admin-name {
+	margin: 0 0 6px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--zzalgun-gbook-admin-text);
+}
+
+.zzalgun-gbook-admin-content {
+	max-width: 72ch;
+	margin: 0;
+	line-height: 1.65;
+	color: var(--zzalgun-gbook-admin-body);
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.zzalgun-gbook-admin-date {
+	color: var(--zzalgun-gbook-admin-muted);
+}
+
+.zzalgun-gbook-admin-badge {
+	display: inline-block;
+	padding: 2px 9px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.6;
+	white-space: nowrap;
+	border-radius: 999px;
+}
+
+.zzalgun-gbook-admin-badge-public {
+	color: #005c12;
+	background: #edfaef;
+}
+
+.zzalgun-gbook-admin-badge-private {
+	color: #614200;
+	background: #fcf9e8;
+}
+
+.zzalgun-gbook-admin-badge-unknown {
+	color: var(--zzalgun-gbook-admin-muted);
+	background: #f0f0f1;
+}
+
+/* Per-row actions: same size and spacing */
+
+.zzalgun-gbook-admin-actions {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+}
+
+.zzalgun-gbook-admin-actions .button {
+	width: 100%;
+	min-height: 30px;
+	text-align: center;
+}
+
+.zzalgun-gbook-admin .button.zzalgun-gbook-admin-danger {
+	color: var(--zzalgun-gbook-admin-danger);
+	background: #ffffff;
+	border-color: var(--zzalgun-gbook-admin-danger);
+}
+
+.zzalgun-gbook-admin .button.zzalgun-gbook-admin-danger:hover,
+.zzalgun-gbook-admin .button.zzalgun-gbook-admin-danger:focus {
+	color: #ffffff;
+	background: var(--zzalgun-gbook-admin-danger);
+	border-color: var(--zzalgun-gbook-admin-danger);
+}
+
+.zzalgun-gbook-admin .button.button-primary.zzalgun-gbook-admin-danger {
+	color: #ffffff;
+	background: var(--zzalgun-gbook-admin-danger);
+	border-color: var(--zzalgun-gbook-admin-danger);
+}
+
+.zzalgun-gbook-admin .button.button-primary.zzalgun-gbook-admin-danger:hover,
+.zzalgun-gbook-admin .button.button-primary.zzalgun-gbook-admin-danger:focus {
+	background: var(--zzalgun-gbook-admin-danger-dark);
+	border-color: var(--zzalgun-gbook-admin-danger-dark);
+}
+
+/* Numeric pagination (centered) */
+
+.zzalgun-gbook-admin-pagination {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0 0;
+}
+
+.zzalgun-gbook-admin-pagination-info {
+	color: var(--zzalgun-gbook-admin-muted);
+}
+
+.zzalgun-gbook-admin-pages {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+}
+
+.zzalgun-gbook-admin-pages .button {
+	min-width: 2.4em;
+	text-align: center;
+}
+
+.zzalgun-gbook-admin-pages .button.disabled {
+	pointer-events: none;
+}
+
+.zzalgun-gbook-admin-ellipsis {
+	padding: 0 4px;
+	color: var(--zzalgun-gbook-admin-muted);
+}
+
+.zzalgun-gbook-admin-empty {
+	margin: 4px 0;
+}
+
+/* Confirm screen */
+
+.zzalgun-gbook-admin-confirm {
+	max-width: 56em;
+}
+
+.zzalgun-gbook-admin-confirm-list {
+	max-height: 28em;
+	margin: 12px 0;
+	padding: 0;
+	overflow: auto;
+	list-style: none;
+	border: 1px solid var(--zzalgun-gbook-admin-border);
+	border-radius: var(--zzalgun-gbook-admin-radius);
+}
+
+.zzalgun-gbook-admin-confirm-list li {
+	margin: 0;
+	padding: 8px 12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.zzalgun-gbook-admin-confirm-list li:first-child {
+	border-top: 0;
+}
+
+.zzalgun-gbook-admin-confirm-preview {
+	display: block;
+	margin-top: 2px;
+	color: var(--zzalgun-gbook-admin-body);
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.zzalgun-gbook-admin-meta {
+	margin: 4px 0 0;
+	font-size: 12px;
+	color: var(--zzalgun-gbook-admin-muted);
+}
+
+.zzalgun-gbook-admin-warning {
+	font-weight: 600;
+	color: var(--zzalgun-gbook-admin-danger);
+}
+
+.zzalgun-gbook-admin-confirm-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+/* Settings */
+
+.zzalgun-gbook-admin-card .form-table {
+	margin-top: 0;
+}
+
+.zzalgun-gbook-admin-card .form-table th {
+	padding-left: 0;
+}
+
+.zzalgun-gbook-admin-card .form-table td label {
+	font-weight: 500;
+}
+
+/* External service notice (Cloudflare Turnstile) */
+
+.zzalgun-gbook-admin-external {
+	margin: 12px 0 4px;
+	padding: 12px 16px;
+	background: var(--zzalgun-gbook-admin-soft);
+	border-left: 4px solid #72aee6;
+	border-radius: 4px;
+}
+
+.zzalgun-gbook-admin-external p {
+	max-width: 70em;
+	margin: 0 0 6px;
+}
+
+.zzalgun-gbook-admin-external p:last-child {
+	margin-bottom: 0;
+}
+
+/* Data management warning (irreversible deletion) */
+
+.zzalgun-gbook-admin-card .form-table td .description p {
+	max-width: 70em;
+	margin: 4px 0 0;
+}
+
+.zzalgun-gbook-admin-warning {
+	max-width: 70em;
+	margin: 12px 0 0;
+	padding: 10px 14px;
+	background: #fcf0f1;
+	border-left: 4px solid var(--zzalgun-gbook-admin-danger);
+	border-radius: 4px;
+}
+
+.zzalgun-gbook-admin-warning p {
+	margin: 0;
+}
+
+/* Card heading with a status pill (v1.1.0) */
+
+.zzalgun-gbook-admin-card-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	margin: 0 0 12px;
+}
+
+.zzalgun-gbook-admin-card-head h2 {
+	margin: 0;
+	font-size: 1.15em;
+}
+
+.zzalgun-gbook-admin-status {
+	display: inline-block;
+	padding: 2px 10px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	color: var(--zzalgun-gbook-admin-muted);
+	background: #f0f0f1;
+	border: 1px solid var(--zzalgun-gbook-admin-border);
+	border-radius: 999px;
+}
+
+.zzalgun-gbook-admin-status-on {
+	color: var(--zzalgun-gbook-admin-success);
+	background: #edfaef;
+	border-color: #b8e6bf;
+}
+
+.zzalgun-gbook-admin-card > p,
+.zzalgun-gbook-admin-state {
+	max-width: 70em;
+}
+
+/* Notes under a setting (real facts about the setting, not decoration) */
+
+.zzalgun-gbook-admin-notes {
+	max-width: 70em;
+	margin: 12px 0 0 1.2em;
+	padding: 0;
+	list-style: disc;
+	color: var(--zzalgun-gbook-admin-body);
+}
+
+.zzalgun-gbook-admin-notes li {
+	margin: 0 0 6px;
+}
+
+/* Radio choice tiles (Publishing, Data management): the whole tile is the label */
+
+.zzalgun-gbook-admin-choices {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+	gap: 10px;
+	max-width: 70em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.zzalgun-gbook-admin-choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 14px;
+	background: var(--zzalgun-gbook-admin-surface);
+	border: 1px solid var(--zzalgun-gbook-admin-border-strong);
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.zzalgun-gbook-admin-choice input[type="radio"] {
+	flex: none;
+	margin: 3px 0 0;
+}
+
+.zzalgun-gbook-admin-choice:hover {
+	border-color: var(--zzalgun-gbook-admin-muted);
+}
+
+.zzalgun-gbook-admin-choice:has(input:checked) {
+	background: var(--zzalgun-gbook-admin-row-selected);
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	box-shadow: inset 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
+}
+
+.zzalgun-gbook-admin-choice-danger {
+	border-left: 4px solid var(--zzalgun-gbook-admin-danger);
+}
+
+.zzalgun-gbook-admin-choice-danger:has(input:checked) {
+	background: #fcf0f1;
+	border-color: var(--zzalgun-gbook-admin-danger);
+	box-shadow: inset 0 0 0 1px var(--zzalgun-gbook-admin-danger);
+}
+
+.zzalgun-gbook-admin-choice-body {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.zzalgun-gbook-admin-choice-title {
+	font-weight: 600;
+	color: var(--zzalgun-gbook-admin-text);
+}
+
+.zzalgun-gbook-admin-choice-description {
+	color: var(--zzalgun-gbook-admin-muted);
+}
+
+/* Unsaved changes (shown by JavaScript only, next to the save button) */
+
+.zzalgun-gbook-admin-unsaved {
+	margin: 0;
+	padding: 8px 12px;
+	font-weight: 600;
+	color: var(--zzalgun-gbook-admin-text);
+	background: #fcf9e8;
+	border-left: 4px solid #dba617;
+	border-radius: 4px;
+}
+
+.zzalgun-gbook-admin-unsaved[hidden] {
+	display: none;
+}
+
+.zzalgun-gbook-admin-approval {
+	margin: 0 0 16px;
+}
+
+/* User Guide: collapsible topics, copyable shortcodes */
+
+.zzalgun-gbook-admin-guide-intro p {
+	max-width: 70em;
+	margin: 0 0 6px;
+}
+
+.zzalgun-gbook-admin-guide {
+	padding-top: 4px;
+	padding-bottom: 4px;
+}
+
+.zzalgun-gbook-admin-guide-item {
+	border-bottom: 1px solid var(--zzalgun-gbook-admin-card-border);
+}
+
+.zzalgun-gbook-admin-guide-item:last-child {
+	border-bottom: 0;
+}
+
+.zzalgun-gbook-admin-guide-item > summary {
+	padding: 12px 4px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--zzalgun-gbook-admin-text);
+	cursor: pointer;
+}
+
+.zzalgun-gbook-admin-guide-item > summary:hover {
+	color: #2271b1;
+}
+
+.zzalgun-gbook-admin-guide-item > summary:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+.zzalgun-gbook-admin-guide-body {
+	max-width: 70em;
+	padding: 0 4px 14px 20px;
+	color: var(--zzalgun-gbook-admin-body);
+}
+
+.zzalgun-gbook-admin-guide-body p,
+.zzalgun-gbook-admin-guide-body ul {
+	margin: 0 0 8px;
+}
+
+.zzalgun-gbook-admin-guide-body ul {
+	padding-left: 1.4em;
+	list-style: disc;
+}
+
+.zzalgun-gbook-admin-guide-body li {
+	margin-bottom: 4px;
+}
+
+.zzalgun-gbook-admin-guide-note {
+	padding: 8px 12px;
+	background: var(--zzalgun-gbook-admin-soft);
+	border-left: 4px solid #dba617;
+	border-radius: 4px;
+}
+
+.zzalgun-gbook-admin-code-wrap {
+	margin: 0 0 10px;
+}
+
+.zzalgun-gbook-admin-code {
+	max-width: 100%;
+	background: var(--zzalgun-gbook-admin-soft);
+}
+
+.zzalgun-gbook-admin-guide-table {
+	max-width: 52em;
+	margin: 0 0 10px;
+}
+
+.zzalgun-gbook-admin-guide-faq dt {
+	margin: 10px 0 2px;
+	font-weight: 600;
+	color: var(--zzalgun-gbook-admin-text);
+}
+
+.zzalgun-gbook-admin-guide-faq dd {
+	margin: 0 0 6px;
+}
+
+/* Common footer: left aligned, small, muted with sufficient contrast */
+
+.zzalgun-gbook-admin-footer {
+	margin: 32px 0 8px;
+	padding-top: 14px;
+	font-size: 12px;
+	line-height: 1.7;
+	color: #646970;
+	text-align: left;
+	border-top: 1px solid var(--zzalgun-gbook-admin-border);
+}
+
+.zzalgun-gbook-admin-footer p {
+	margin: 0;
+	font-size: 12px;
+}
+
+.zzalgun-gbook-admin-footer strong {
+	color: var(--zzalgun-gbook-admin-muted);
+}
+
+.zzalgun-gbook-admin-footer a {
+	color: #646970;
+}
+
+.zzalgun-gbook-admin-footer a:hover,
+.zzalgun-gbook-admin-footer a:focus {
+	color: var(--zzalgun-gbook-admin-text);
+}
+
+@media screen and (max-width: 782px) {
+	.zzalgun-gbook-admin-card {
+		padding: 12px;
+	}
+
+	.zzalgun-gbook-admin-mobile-select {
+		display: flex;
+	}
+
+	.zzalgun-gbook-admin-per-page {
+		margin-left: 0;
+	}
+
+	.zzalgun-gbook-admin-table {
+		table-layout: auto;
+	}
+
+	.zzalgun-gbook-admin-table thead {
+		display: none;
+	}
+
+	.zzalgun-gbook-admin-table tr {
+		display: block;
+		padding: 8px 0;
+		border-bottom: 1px solid var(--zzalgun-gbook-admin-border);
+	}
+
+	.zzalgun-gbook-admin-table th,
+	.zzalgun-gbook-admin-table td {
+		display: block;
+		width: auto !important;
+		padding: 6px 4px;
+	}
+
+	.zzalgun-gbook-admin .zzalgun-gbook-admin-table tbody th.check-column {
+		display: block;
+		width: auto;
+		padding: 6px 4px;
+		text-align: left;
+	}
+
+	.zzalgun-gbook-admin-table td::before {
+		content: attr(data-label);
+		display: block;
+		margin-bottom: 2px;
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--zzalgun-gbook-admin-muted);
+	}
+
+	.zzalgun-gbook-admin-actions {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.zzalgun-gbook-admin-actions .button {
+		width: auto;
+	}
+}

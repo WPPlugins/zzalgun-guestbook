@@ -1,0 +1,94 @@
+/*
+ * ZZALGUN Guestbook
+ * Designed & Developed by ZZALGUN
+ * Copyright (C) 2026 ZZALGUN
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ * Website: https://www.zzalgun.com/
+ * Plugin: https://www.zzalgun.com/projects/guestbook/
+ *
+ * ZZALGUN Guestbook - Recent Guestbook (classic widget and [zzalgun_guestbook_recent]).
+ * Scoped to .zzalgun-gbook-recent. Fonts and colors are inherited from the theme.
+ */
+
+.zzalgun-gbook-recent {
+	--zzalgun-gbook-recent-border: rgba(127, 127, 127, 0.22);
+	--zzalgun-gbook-recent-focus: #2f6fb3;
+
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.zzalgun-gbook-recent-title {
+	margin: 0 0 0.6em;
+}
+
+.zzalgun-gbook-recent-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zzalgun-gbook-recent-item {
+	margin: 0;
+	padding: 0.7em 0;
+	border-top: 1px solid var(--zzalgun-gbook-recent-border);
+}
+
+.zzalgun-gbook-recent-item:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.zzalgun-gbook-recent-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.1em 0.75em;
+}
+
+.zzalgun-gbook-recent-name {
+	font-weight: 600;
+}
+
+.zzalgun-gbook-recent-date {
+	margin-left: auto;
+	font-size: 0.8em;
+	opacity: 0.75;
+	white-space: nowrap;
+}
+
+.zzalgun-gbook-recent-excerpt {
+	margin: 0.3em 0 0;
+	font-size: 0.95em;
+	opacity: 0.9;
+}
+
+.zzalgun-gbook-recent-empty {
+	margin: 0;
+	opacity: 0.85;
+}
+
+.zzalgun-gbook-recent-more {
+	margin: 0.9em 0 0;
+	font-size: 0.9em;
+}
+
+.zzalgun-gbook-recent-more a {
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.zzalgun-gbook-recent-more a::after {
+	content: "\00a0\2192";
+}
+
+.zzalgun-gbook-recent-more a:hover {
+	text-decoration: underline;
+}
+
+.zzalgun-gbook-recent-more a:focus-visible {
+	outline: 2px solid var(--zzalgun-gbook-recent-focus);
+	outline-offset: 2px;
+}

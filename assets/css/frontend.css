@@ -1,0 +1,485 @@
+/*
+ * ZZALGUN Guestbook
+ * Designed & Developed by ZZALGUN
+ * Copyright (C) 2026 ZZALGUN
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ * Website: https://www.zzalgun.com/
+ * Plugin: https://www.zzalgun.com/projects/guestbook/
+ *
+ * ZZALGUN Guestbook - public guestbook (Page body only).
+ * Every selector is scoped to .zzalgun-gbook (or the plugin's own title class).
+ * Fonts and text colors are inherited from the theme; tints use translucent
+ * values so that light and dark themes both stay readable.
+ */
+
+.zzalgun-gbook {
+	--zzalgun-gbook-radius: 14px;
+	--zzalgun-gbook-radius-sm: 10px;
+	--zzalgun-gbook-gap: 1em;
+	/* Light defaults: near-white cards, white fields, soft gray borders, dark text inside cards. */
+	--zzalgun-gbook-card-bg: #fcfcfc;
+	--zzalgun-gbook-card-text: #1f2937;
+	--zzalgun-gbook-field-bg: #ffffff;
+	--zzalgun-gbook-field-border: #8c939d;
+	--zzalgun-gbook-border: #e5e7eb;
+	--zzalgun-gbook-surface: rgba(127, 127, 127, 0.06);
+	--zzalgun-gbook-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 2px 6px rgba(17, 24, 39, 0.03);
+	--zzalgun-gbook-accent: #1e3a5f;
+	--zzalgun-gbook-accent-hover: #172f4d;
+	--zzalgun-gbook-accent-active: #10233a;
+	--zzalgun-gbook-on-accent: #ffffff;
+	--zzalgun-gbook-focus: #2f6fb3;
+	--zzalgun-gbook-focus-ring: rgba(47, 111, 179, 0.28);
+	--zzalgun-gbook-error: #b32d2e;
+	--zzalgun-gbook-success: #1a7f37;
+
+	margin: 2em 0;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.zzalgun-gbook *,
+.zzalgun-gbook *::before,
+.zzalgun-gbook *::after {
+	box-sizing: border-box;
+}
+
+/* Form card */
+
+.zzalgun-gbook-form {
+	margin: 0 0 2em;
+}
+
+.zzalgun-gbook-fieldset {
+	min-width: 0;
+	margin: 0;
+	padding: 1.5em 1.5em 1.25em;
+	color: var(--zzalgun-gbook-card-text);
+	background: var(--zzalgun-gbook-card-bg);
+	border: 1px solid var(--zzalgun-gbook-border);
+	border-radius: var(--zzalgun-gbook-radius);
+	box-shadow: var(--zzalgun-gbook-shadow);
+}
+
+.zzalgun-gbook-legend {
+	float: left;
+	width: 100%;
+	margin: 0 0 0.25em;
+	padding: 0;
+	font-size: 1.25em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.zzalgun-gbook-intro {
+	clear: both;
+	margin: 0 0 1.25em;
+	font-size: 0.95em;
+	opacity: 0.8;
+}
+
+.zzalgun-gbook-field {
+	margin: 0 0 1em;
+}
+
+.zzalgun-gbook-label {
+	display: block;
+	margin: 0 0 0.35em;
+	font-size: 0.95em;
+	font-weight: 600;
+}
+
+.zzalgun-gbook-input,
+.zzalgun-gbook-textarea {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	padding: 0.7em 0.9em;
+	font: inherit;
+	color: inherit;
+	background: var(--zzalgun-gbook-field-bg);
+	border: 1px solid var(--zzalgun-gbook-field-border);
+	border-radius: var(--zzalgun-gbook-radius-sm);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zzalgun-gbook-textarea {
+	min-height: 8.5em;
+	line-height: 1.65;
+	resize: vertical;
+}
+
+.zzalgun-gbook-input::placeholder,
+.zzalgun-gbook-textarea::placeholder {
+	color: inherit;
+	opacity: 0.5;
+}
+
+.zzalgun-gbook-input:focus,
+.zzalgun-gbook-textarea:focus {
+	border-color: var(--zzalgun-gbook-focus);
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 3px var(--zzalgun-gbook-focus-ring);
+}
+
+.zzalgun-gbook-input[aria-invalid="true"],
+.zzalgun-gbook-textarea[aria-invalid="true"] {
+	border-color: var(--zzalgun-gbook-error);
+}
+
+.zzalgun-gbook-actions {
+	display: flex;
+	justify-content: flex-end;
+	margin: 0;
+}
+
+.zzalgun-gbook-submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75em;
+	padding: 0.65em 1.6em;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--zzalgun-gbook-on-accent);
+	background: var(--zzalgun-gbook-accent);
+	border: 1px solid var(--zzalgun-gbook-accent);
+	border-radius: var(--zzalgun-gbook-radius-sm);
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.zzalgun-gbook-submit:hover {
+	background: var(--zzalgun-gbook-accent-hover);
+	border-color: var(--zzalgun-gbook-accent-hover);
+}
+
+.zzalgun-gbook-submit:active {
+	background: var(--zzalgun-gbook-accent-active);
+	border-color: var(--zzalgun-gbook-accent-active);
+}
+
+.zzalgun-gbook-submit:focus-visible {
+	outline: 2px solid var(--zzalgun-gbook-focus);
+	outline-offset: 2px;
+}
+
+/* Public posting notice (above the button area) */
+
+.zzalgun-gbook-privacy-note {
+	margin: -0.25em 0 1em;
+	font-size: 0.85em;
+	line-height: 1.5;
+	opacity: 0.8;
+}
+
+/* Optional Cloudflare Turnstile widget (between the message field and the button) */
+
+.zzalgun-gbook-turnstile {
+	margin: 0 0 1em;
+}
+
+.zzalgun-gbook-turnstile .cf-turnstile {
+	max-width: 100%;
+}
+
+.zzalgun-gbook-turnstile-note {
+	margin: 0.5em 0 0;
+	font-size: 0.8em;
+	line-height: 1.5;
+	opacity: 0.75;
+}
+
+.zzalgun-gbook-turnstile-note a {
+	color: inherit;
+}
+
+/* Honeypot: off screen, not focusable (see the form markup). */
+.zzalgun-gbook-hp {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* Result messages */
+
+.zzalgun-gbook-alert,
+.zzalgun-gbook-success {
+	margin: 0 0 1em;
+	padding: 0.75em 1em;
+	border: 1px solid;
+	border-radius: var(--zzalgun-gbook-radius-sm);
+}
+
+.zzalgun-gbook-alert {
+	background: rgba(179, 45, 46, 0.08);
+	border-color: rgba(179, 45, 46, 0.45);
+}
+
+.zzalgun-gbook-success {
+	background: rgba(26, 127, 55, 0.08);
+	border-color: rgba(26, 127, 55, 0.45);
+}
+
+.zzalgun-gbook-alert p,
+.zzalgun-gbook-success p {
+	margin: 0;
+}
+
+/* Entry cards */
+
+.zzalgun-gbook-list {
+	display: grid;
+	gap: 0.9em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zzalgun-gbook-entry {
+	margin: 0;
+	padding: 1.1em 1.25em;
+	color: var(--zzalgun-gbook-card-text);
+	text-align: left;
+	background: var(--zzalgun-gbook-card-bg);
+	border: 1px solid var(--zzalgun-gbook-border);
+	border-radius: var(--zzalgun-gbook-radius);
+	box-shadow: var(--zzalgun-gbook-shadow);
+}
+
+.zzalgun-gbook-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.25em 1em;
+	margin: 0 0 0.5em;
+}
+
+.zzalgun-gbook-name {
+	font-weight: 700;
+}
+
+.zzalgun-gbook-date {
+	margin-left: auto;
+	font-size: 0.85em;
+	opacity: 0.75;
+	white-space: nowrap;
+}
+
+.zzalgun-gbook-content {
+	margin: 0;
+	text-align: left;
+}
+
+.zzalgun-gbook-message {
+	margin: 1em 0;
+	text-align: center;
+	opacity: 0.85;
+}
+
+/* Pagination (centered) */
+
+.zzalgun-gbook-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75em;
+	margin: 1.5em 0 0;
+}
+
+.zzalgun-gbook-pagination a {
+	display: inline-block;
+	padding: 0.45em 1.1em;
+	color: inherit;
+	text-decoration: none;
+	border: 1px solid var(--zzalgun-gbook-border);
+	border-radius: 999px;
+	transition: background-color 0.15s ease;
+}
+
+.zzalgun-gbook-pagination a:hover {
+	background: var(--zzalgun-gbook-surface);
+}
+
+/* Numeric pagination (v1.1.0): First · Previous · up to 5 numbers · Next · Last, plain links, wraps on small screens */
+
+.zzalgun-gbook-pages {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.4em;
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zzalgun-gbook-pages li {
+	margin: 0;
+	padding: 0;
+}
+
+.zzalgun-gbook-pagination .zzalgun-gbook-pages a,
+.zzalgun-gbook-pages .zzalgun-gbook-current {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35em;
+	min-width: 2.75em;
+	min-height: 2.75em;
+	padding: 0.35em 0.85em;
+	line-height: 1.2;
+	border: 1px solid var(--zzalgun-gbook-border);
+	border-radius: 999px;
+}
+
+.zzalgun-gbook-pages .zzalgun-gbook-current {
+	font-weight: 700;
+	color: var(--zzalgun-gbook-on-accent);
+	background: var(--zzalgun-gbook-accent);
+	border-color: var(--zzalgun-gbook-accent);
+}
+
+.zzalgun-gbook-page-symbol {
+	font-size: 1.1em;
+}
+
+.zzalgun-gbook-pagination-note {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: 0.85em;
+	text-align: center;
+	opacity: 0.8;
+}
+
+/* Text for screen readers only (page numbers keep their full name, e.g. "Page 3") */
+
+.zzalgun-gbook-sr {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+/* Publishing mode note above the privacy note */
+
+.zzalgun-gbook-mode-note {
+	margin: 0 0 0.35em;
+	font-size: 0.9em;
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zzalgun-gbook-pagination a {
+		transition: none;
+	}
+}
+
+.zzalgun-gbook a:focus-visible {
+	outline: 2px solid var(--zzalgun-gbook-focus);
+	outline-offset: 2px;
+}
+
+/* Optional plugin credit (off by default, left aligned) */
+
+.zzalgun-gbook-credit {
+	margin: 1.75em 0 0;
+	font-size: 0.8em;
+	text-align: left;
+}
+
+.zzalgun-gbook-credit a {
+	color: inherit;
+	text-decoration: none;
+	opacity: 0.65;
+	transition: opacity 0.15s ease;
+}
+
+.zzalgun-gbook-credit a:hover {
+	opacity: 0.95;
+}
+
+.zzalgun-gbook-credit a:focus-visible {
+	opacity: 1;
+	border-radius: 2px;
+}
+
+/* Notice for editors where the guestbook is not supported */
+
+.zzalgun-gbook-unsupported {
+	padding: 0.75em 1em;
+	border: 1px dashed rgba(127, 127, 127, 0.5);
+	border-radius: 10px;
+}
+
+/* Page title hidden by the "Hide page title" setting: kept for screen readers. */
+
+.zzalgun-gbook-title-hidden {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+/*
+ * Dark color scheme: keep the earlier translucent tokens and the theme's text color,
+ * so dark themes stay readable. (Light cards above also carry their own dark text,
+ * so a dark theme viewed without this preference stays readable as well.)
+ */
+@media (prefers-color-scheme: dark) {
+	.zzalgun-gbook {
+		--zzalgun-gbook-card-bg: rgba(127, 127, 127, 0.06);
+		--zzalgun-gbook-card-text: currentColor;
+		--zzalgun-gbook-field-bg: transparent;
+		--zzalgun-gbook-field-border: rgba(127, 127, 127, 0.5);
+		--zzalgun-gbook-border: rgba(127, 127, 127, 0.28);
+		--zzalgun-gbook-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 18px rgba(0, 0, 0, 0.04);
+	}
+}
+
+@media (max-width: 600px) {
+	.zzalgun-gbook-fieldset {
+		padding: 1.15em 1.1em 1em;
+	}
+
+	.zzalgun-gbook-entry {
+		padding: 1em;
+	}
+
+	.zzalgun-gbook-submit {
+		width: 100%;
+	}
+
+	/* Narrow screens: First / Previous / Next / Last show their symbols only; the names stay available to screen readers (aria-label). */
+	.zzalgun-gbook-page-text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.zzalgun-gbook-pagination .zzalgun-gbook-pages a,
+	.zzalgun-gbook-pages .zzalgun-gbook-current {
+		padding: 0.35em 0.6em;
+	}
+}
